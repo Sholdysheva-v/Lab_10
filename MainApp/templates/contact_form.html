@@ -1,0 +1,81 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Обратная связь{% endblock %}
+
+{% block content %}
+<div class="max-w-2xl mx-auto bg-white rounded-2xl shadow p-8">
+  <h1 class="text-3xl font-bold mb-6">Форма обратной связи</h1>
+
+  {% if success %}
+    <div class="mb-6 p-4 rounded bg-green-50 text-green-800">
+      Сообщение отправлено! Проверьте валидацию: данные успешно прошли проверки.
+    </div>
+    <div class="mb-6 p-4 rounded bg-gray-50">
+      <h3 class="font-semibold mb-2">Отправленные данные</h3>
+      <ul class="text-sm text-gray-700">
+        <li><span class="font-medium">Имя:</span> {{ data.name }}</li>
+        <li><span class="font-medium">Email:</span> {{ data.email }}</li>
+        <li><span class="font-medium">Телефон:</span> {{ data.phone }}</li>
+        <li><span class="font-medium">Сообщение:</span> {{ data.message }}</li>
+      </ul>
+    </div>
+  {% endif %}
+
+  <form method="post" novalidate class="space-y-6">
+    {% csrf_token %}
+
+    {% if form.non_field_errors %}
+      <div class="p-3 rounded bg-red-50 text-red-700">
+        {{ form.non_field_errors }}
+      </div>
+    {% endif %}
+
+    <div>
+      <label class="block text-sm font-medium mb-1">{{ form.name.label }}</label>
+      <div class="border"> {{ form.name }} </div>
+      {% if form.name.errors %}
+        <p class="mt-1 text-sm text-red-600">{{ form.name.errors|striptags }}</p>
+      {% endif %}
+    </div>
+
+    <div>
+      <label class="block text-sm font-medium mb-1">{{ form.email.label }}</label>
+      <div class="border"> {{ form.email }} </div>
+      {% if form.email.errors %}
+        <p class="mt-1 text-sm text-red-600">{{ form.email.errors|striptags }}</p>
+      {% endif %}
+    </div>
+
+    <div>
+      <label class="block text-sm font-medium mb-1">{{ form.phone.label }}</label>
+      <div class="border"> {{ form.phone }} </div>
+      {% if form.phone.errors %}
+        <p class="mt-1 text-sm text-red-600">{{ form.phone.errors|striptags }}</p>
+      {% endif %}
+    </div>
+
+    <div>
+      <label class="block text-sm font-medium mb-1">{{ form.message.label }}</label>
+      <div class="border"> {{ form.message }} </div>
+      {% if form.message.errors %}
+        <p class="mt-1 text-sm text-red-600">{{ form.message.errors|striptags }}</p>
+      {% endif %}
+    </div>
+
+    <div class="flex items-center gap-2">
+      {{ form.agree }}
+      <label class="text-sm">{{ form.agree.label }}</label>
+      {% if form.agree.errors %}
+        <p class="ml-3 text-sm text-red-600">{{ form.agree.errors|striptags }}</p>
+      {% endif %}
+    </div>
+
+    <div class="flex gap-3">
+      <button type="submit" class="px-6 py-2 rounded bg-blue-600 text-white hover:bg-blue-700">Отправить</button>
+      <a href="{% url 'photo_add' %}" class="px-6 py-2 rounded bg-gray-100 text-gray-800 hover:bg-gray-200">К загрузке фото</a>
+    </div>
+  </form>
+</div>
+{% endblock %}
+

@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Добавить фото{% endblock %}
+
+{% block content %}
+<div class="max-w-2xl mx-auto bg-white rounded-2xl shadow p-8">
+  <div class="flex items-center justify-between mb-6">
+    <h1 class="text-3xl font-bold">Загрузка фотографии</h1>
+    <a href="{% url 'photo_list' %}" class="px-4 py-2 rounded bg-gray-100 text-gray-800 hover:bg-gray-200">Список фото</a>
+  </div>
+
+  <form method="post" enctype="multipart/form-data" novalidate class="space-y-6">
+    {% csrf_token %}
+
+    {% if form.non_field_errors %}
+      <div class="p-3 rounded bg-red-50 text-red-700">
+        {{ form.non_field_errors }}
+      </div>
+    {% endif %}
+
+    <div>
+      <label class="block text-sm font-medium mb-1">{{ form.title.label }}</label>
+      {{ form.title }}
+      {% if form.title.errors %}
+        <p class="mt-1 text-sm text-red-600">{{ form.title.errors|striptags }}</p>
+      {% endif %}
+    </div>
+
+    <div>
+      <label class="block text-sm font-medium mb-1">{{ form.category.label }}</label>
+      {{ form.category }}
+      {% if form.category.errors %}
+        <p class="mt-1 text-sm text-red-600">{{ form.category.errors|striptags }}</p>
+      {% endif %}
+    </div>
+
+    <div>
+      <label class="block text-sm font-medium mb-1">{{ form.image.label }}</label>
+      {{ form.image }}
+      <p class="mt-1 text-xs text-gray-500">JPEG/PNG, максимум 5 МБ, минимум 300x300</p>
+      {% if form.image.errors %}
+        <p class="mt-1 text-sm text-red-600">{{ form.image.errors|striptags }}</p>
+      {% endif %}
+    </div>
+
+    <button type="submit" class="px-6 py-2 rounded bg-blue-600 text-white hover:bg-blue-700">Загрузить</button>
+  </form>
+</div>
+{% endblock %}
+
